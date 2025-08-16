@@ -1,0 +1,30 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="h4 mb-3">{{ title or "Заявки" }}</h1>
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>№</th><th>Пользователь</th><th>Категория</th><th>Статус</th><th>Текст</th><th>Дата</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><b>{{ r.ticket_no }}</b></td>
+          <td>{{ r.full_name or r.username or r.user_id }}</td>
+          <td>{{ "жалоба" if r.category=="complaint" else "предложение" }}</td>
+          <td><span class="badge {% if r.status=='new' %}status-new{% elif r.status=='in_progress' %}status-in_progress{% else %}status-done{% endif %}">{{ r.status }}</span></td>
+          <td>{{ (r.message_text or "")[:140] }}{% if r.message_text and r.message_text|length > 140 %}…{% endif %}</td>
+          <td class="text-nowrap">{{ r.created_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center muted">Пусто</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

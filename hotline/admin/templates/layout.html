@@ -1,0 +1,57 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ParisaHome Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --ph-bg:#faf7f2;
+      --ph-card:#ffffff;
+      --ph-text:#1f2937;
+      --ph-muted:#4b5563;
+      --ph-accent:#cba35b;
+      --ph-accent-2:#8b6b2b;
+      --ph-border:#e5e7eb;
+      --ph-link:#1d4ed8;
+      --ph-table-head:#f3f4f6;
+    }
+    html, body{ background:var(--ph-bg); color:var(--ph-text); }
+    .navbar{ background:var(--ph-card); border-bottom:1px solid var(--ph-border); }
+    .navbar .nav-link, .navbar-brand{ color:var(--ph-text) !important; }
+    a, .nav-link:hover{ color: var(--ph-link) !important; }
+    .card{ background:var(--ph-card); border:1px solid var(--ph-border); border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.04); }
+    .btn-primary{ background:var(--ph-accent); border-color:var(--ph-accent); color:#111 !important; }
+    .btn-primary:hover{ background:var(--ph-accent-2); border-color:var(--ph-accent-2); color:#fff !important; }
+    .table{ --bs-table-color: var(--ph-text); --bs-table-bg: var(--ph-card); }
+    thead th{ background:var(--ph-table-head) !important; color:var(--ph-text) !important; }
+    .badge{ font-size:.85rem; border-radius:999px; }
+    .status-new{ background:#e5e7eb; color:#111827; }
+    .status-in_progress{ background:#fde68a; color:#92400e; }
+    .status-done{ background:#d1fae5; color:#065f46; }
+    .muted{ color:var(--ph-muted) !important; }
+    .form-label{ color:var(--ph-text) !important; }
+    input::placeholder, textarea::placeholder{ color:#6b7280 !important; opacity:1; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/admin">ParisaHome Admin</a>
+    <div class="d-flex align-items-center gap-3">
+      <a class="nav-link" href="/admin">Дэшборд</a>
+      <a class="nav-link" href="/admin/complaints">Жалобы</a>
+      <a class="nav-link" href="/admin/suggestions">Предложения</a>
+      <a class="nav-link" href="/admin/users">Пользователи</a>
+      <a class="nav-link" href="/admin/blocked">Блокировки</a>
+      <a class="nav-link" href="/logout">Выйти</a>
+    </div>
+  </div>
+</nav>
+<div class="container my-4">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

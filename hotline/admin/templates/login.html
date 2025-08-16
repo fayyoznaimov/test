@@ -1,0 +1,22 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:70vh;">
+  <div class="card p-4" style="max-width:420px;width:100%;">
+    <h2 class="mb-2">ParisaHome Admin</h2>
+    <p class="muted mb-4">Войдите в панель управления</p>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post" action="/login">
+      <div class="mb-3">
+        <label class="form-label">Логин</label>
+        <input class="form-control" name="username" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <input type="password" class="form-control" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary w-100">Войти</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

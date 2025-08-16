@@ -1,0 +1,56 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-3">
+  <div>
+    <h1 class="h3 m-0">Обзор</h1>
+    <div class="muted">Сводка по обращениям</div>
+  </div>
+  <div><a href="/admin/complaints" class="btn btn-primary">К заявкам</a></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-2"><div class="card p-3"><div class="muted">Всего</div><div class="h4">{{ stats.total }}</div></div></div>
+  <div class="col-md-2"><div class="card p-3"><div class="muted">Сегодня</div><div class="h4">{{ stats.today }}</div></div></div>
+  <div class="col-md-2"><div class="card p-3"><div class="muted">7 дней</div><div class="h4">{{ stats.week }}</div></div></div>
+  <div class="col-md-2"><div class="card p-3"><div class="muted">30 дней</div><div class="h4">{{ stats.month }}</div></div></div>
+  <div class="col-md-2"><div class="card p-3"><div class="muted">Жалобы</div><div class="h4">{{ stats.complaints }}</div></div></div>
+  <div class="col-md-2"><div class="card p-3"><div class="muted">Предложения</div><div class="h4">{{ stats.suggestions }}</div></div></div>
+</div>
+
+<div class="row g-3 mt-3">
+  <div class="col-md-12">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <div class="muted">Новые обращения</div>
+          <div class="h5 m-0">за 14 дней</div>
+        </div>
+      </div>
+      <canvas id="ph-chart" height="120"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function(){
+  const series = {{ series|tojson }};
+  const labels = series.map(s => s[0]);
+  const data = series.map(s => s[1]);
+  const ctx = document.getElementById('ph-chart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets: [{ label: 'Новые', data }] },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        interaction: { mode: 'index', intersect: false },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

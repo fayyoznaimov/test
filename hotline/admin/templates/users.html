@@ -1,0 +1,27 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="h4 mb-3">{{ title or "Пользователи" }}</h1>
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>User ID</th><th>Username</th><th>Имя</th><th>Последняя активность</th><th>Всего заявок</th></tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.user_id }}</td>
+          <td>{{ r.username or "—" }}</td>
+          <td>{{ r.full_name or "—" }}</td>
+          <td class="text-nowrap">{{ r.last_activity }}</td>
+          <td>{{ r.total_tickets }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center muted">Пока пусто</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
